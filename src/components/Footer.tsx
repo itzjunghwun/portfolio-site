@@ -19,11 +19,11 @@ export default function Footer() {
         <div className="flex flex-col gap-4 text-sm">
 
           <a 
-            href="mailto:itzjunghwun@email.com"
+            href="mailto:itzjunghwun@gmail.com"
             className="flex items-center gap-2 text-[var(--accent)] hover:text-[var(--accent-dark)] transition"
           >
             <Mail size={16} />
-            itzjunghwun@email.com
+            itzjunghwun@gmail.com
           </a>
 
           <p className="flex items-center gap-2 text-[var(--muted)]">
