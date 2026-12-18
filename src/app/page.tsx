@@ -1,158 +1,208 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { ImageCarousel } from "../components/ImageCarousel";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+};
+
+const ledgerOneSlides = [
+  {
+    image: "/images/ledgerone/landing.png",
+    title: "Landing Page",
+    description:
+      "Clean, modern landing page designed to introduce the product and guide users toward onboarding.",
+  },
+  {
+    image: "/images/ledgerone/login.png",
+    title: "Authentication System",
+    description:
+      "Secure login with user authentication and protected access to personalized dashboards.",
+  },
+  {
+    image: "/images/ledgerone/signup.png",
+    title: "Account Creation",
+    description:
+      "User-friendly signup flow with validation and secure credential handling.",
+  },
+  {
+    image: "/images/ledgerone/dashboard.png",
+    title: "Invoice Dashboard",
+    description:
+      "Interactive dashboard for creating, managing, and tracking invoices in real time.",
+  },
+  {
+    image: "/images/ledgerone/darkmode.png",
+    title: "Dark Mode Support",
+    description:
+      "A dark interface for comfort and accessibility in low-light environments.",
+  },
+];
+
+const stack = ["Next.js", "TypeScript", "Tailwind", "Supabase"];
 
 export default function Home() {
   return (
-    <main className="min-h-screen pb-16 overflow-x-hidden">
-
-      {/* HERO WRAPPER */}
-      <div className="relative w-full mb-40">
-
-        {/* BACKDROP */}
-        <div className="absolute top-0 left-0 w-full h-full -z-10 overflow-hidden">
-          <motion.img
+    <main>
+      {/* HERO with full-width splash backdrop */}
+      <div className="relative isolate overflow-hidden">
+        <motion.div
+          aria-hidden
+          className="absolute inset-0 -z-10"
+          initial={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ duration: 1.2, delay: 0.1 }}
+        >
+          <Image
             src="/images/backdrop2.jpg"
-            initial={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay:0.1 }}
-            className="w-full h-full object-cover"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
-
-          {/* dark overlay */}
           <div className="absolute inset-0 bg-black/24" />
+          {/* phones: fade top to bottom so the text column stays readable */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/70 via-45% to-[var(--background)] md:hidden" />
+          {/* desktop: left fade, as before */}
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-white/88 via-white/52 to-white/10" />
+          {/* blend the bottom edge into the page */}
+          <div className="absolute inset-x-0 bottom-0 h-24 hidden md:block bg-gradient-to-b from-transparent to-[var(--background)]" />
+        </motion.div>
 
-          {/* left fade for readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/88 via-white/52 to-white/10" />
+      <motion.section
+        className="mx-auto max-w-6xl px-5 sm:px-8 pt-[calc(var(--nav-height)+env(safe-area-inset-top)+2.5rem)] md:pt-[calc(var(--nav-height)+6rem)] grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16 pb-20 md:pb-32"
+        {...fadeUp}
+        transition={{ duration: 0.6 }}
+      >
+        {/* Portrait first on phones, right column on desktop */}
+        <div className="order-first md:order-last flex justify-center md:justify-end">
+          <div className="relative">
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[var(--accent)]/25 to-transparent blur-xl"
+            />
+            <Image
+              src="/images/profile.jpg"
+              alt="Portrait of Daniel Seog"
+              width={1000}
+              height={1000}
+              priority
+              sizes="(min-width: 768px) 360px, 176px"
+              className="relative h-44 w-44 rounded-full object-cover shadow-xl ring-4 ring-white sm:h-52 sm:w-52 md:h-auto md:w-[360px] md:rounded-[2rem] md:aspect-[4/5] md:object-[50%_30%]"
+            />
+          </div>
         </div>
 
-        {/* HERO CONTENT */}
-        <motion.section 
-          className="max-w-6xl mx-auto px-6 md:px-20 pt-28 pb-16 flex items-center justify-between"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="text-center md:text-left">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-[var(--muted)]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Open to opportunities
+          </p>
 
-          {/* TEXT */}
-          <div className="max-w-xl">
-            <h1 className="text-5xl md:text-7xl font-semibold leading-[1.1] tracking-tight mb-6">
-              Daniel Seog.<br />
-              Frontend Developer.
-            </h1>
+          <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl md:text-7xl tracking-tight mb-6">
+            Daniel Seog.
+            <br />
+            <span className="text-[var(--accent-dark)]">Software Developer.</span>
+          </h1>
 
-            <p className="text-[var(--foreground)]/85 text-lg font-medium leading-relaxed">
-              I build modern, scalable web applications with a focus on clean UI,
-              intuitive UX, and real-world impact.
-            </p>
+          <p className="mx-auto md:mx-0 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--muted)]">
+            I build modern, scalable web applications with a focus on clean UI,
+            intuitive UX, and real-world impact.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <a
+              href="#work"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 text-sm font-medium text-white transition hover:bg-[var(--accent-dark)] active:scale-[0.98]"
+            >
+              View my work <ArrowRight size={16} aria-hidden />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full glass px-6 text-sm font-medium transition hover:border-[var(--accent)] active:scale-[0.98]"
+            >
+              Get in touch
+            </a>
           </div>
-
-          {/* HEADSHOT */}
-          <div className="relative hidden md:block">
-            <div className="absolute inset-0 rounded-2xl bg-white/36 blur-2xl scale-110" />
-            
-            <img
-              src="/images/headshot.jpg"
-              alt="Daniel Seog"
-              className="relative w-48 h-48 md:w-64 md:h-64 object-cover rounded-2xl 
-                         shadow-[0_30px_80px_rgba(0,0,0,0.25)] 
-                         border border-white/45"
-            />
-          </div>
-
-        </motion.section>
-
+        </div>
+      </motion.section>
       </div>
 
-      {/* PROJECTS */}
-      <motion.section 
-        className="max-w-6xl mx-auto px-6 md:px-20 mb-32"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+      {/* WORK */}
+      <motion.section
+        id="work"
+        className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 md:pt-20"
+        {...fadeUp}
+        transition={{ duration: 0.6, delay: 0.15 }}
       >
-
-        <h2 className="text-2xl font-semibold mb-8 tracking-tight">
-          Featured Work
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-8">
-
-          {/* PROJECT CARD */}
-          <motion.div 
-            className="group bg-[var(--card)] border border-[var(--border)] rounded-2xl hover:shadow-md hover:-translate-y-1 transition duration-300"
-            whileHover={{ scale: 1.01 }}
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="text-3xl md:text-4xl tracking-tight">Featured work</h2>
+          <Link
+            href="https://github.com/itzjunghwun"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1 text-sm text-[var(--accent-dark)] hover:underline underline-offset-4"
           >
+            More on GitHub <ArrowUpRight size={14} aria-hidden />
+          </Link>
+        </div>
 
-            {/* IMAGE */}
-            <ImageCarousel
-              slides={[
-                {
-                  image: "/images/ledgerone/landing.png",
-                  title: "Landing Page",
-                  description: 
-                    "Clean, modern landing page designed to introduce the product and guide users toward onboarding.",
-                },
-                {
-                  image: "/images/ledgerone/login.png",
-                  title: "Authentication System",
-                  description: 
-                    "Secure login system with user authentication and protected access to personalized dashboards.",
-                },
-                {
-                  image: "/images/ledgerone/signup.png",
-                  title: "Account Creation",
-                  description: 
-                    "User-friendly signup flow with validation and secure credential handling.",
-                },
-                {
-                  image: "/images/ledgerone/dashboard.png",
-                  title: "Invoice Dashboard",
-                  description: 
-                    "Interactive dashboard allowing users to create, manage, and track invoices in real time.",
-                },
-                {
-                  image: "/images/ledgerone/darkmode.png",
-                  title: "Dark Mode Support",
-                  description: 
-                    "Implemented a dark mode interface to enhance user comfort and accessibility.",
-                },
-              ]}
-            />
+        <article className="grid gap-8 rounded-3xl glass p-4 sm:p-6 md:grid-cols-[1.35fr_1fr] md:gap-10 md:p-8">
+          <ImageCarousel slides={ledgerOneSlides} />
 
-            {/* CONTENT */}
-            <div className="p-6 pt-4">
+          <div className="flex flex-col md:py-2">
+            <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
+              Full-stack SaaS
+            </p>
+            <h3 className="mt-2 text-3xl tracking-tight">LedgerOne</h3>
+            <p className="mt-4 leading-relaxed text-[var(--muted)]">
+              A full-stack invoicing platform with secure authentication,
+              per-user data isolation, and a responsive dashboard for managing
+              invoices in real time.
+            </p>
 
-              <h3 className="text-xl font-semibold mb-2 group-hover:text-[var(--accent)] transition">
-                LedgerOne
-              </h3>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+              {stack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--accent-dark)]"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
 
-              <p className="text-[var(--muted)] mb-4 text-sm leading-relaxed">
-                Built a full-stack SaaS platform with secure authentication, per-user data isolation, and a responsive dashboard.
-              </p>
-
-              <p className="text-xs text-[rgba(102,73,48,0.68)] mb-4">
-                Next.js · TypeScript · Tailwind · Supabase
-              </p>
-
-              <a 
+            <div className="mt-8 md:mt-auto md:pt-8">
+              <a
                 href="https://github.com/itzjunghwun/ledgerone"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block text-[var(--accent)] hover:text-[var(--accent-dark)] text-sm transition"
+                className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 text-sm font-medium text-white transition hover:bg-[var(--accent-dark)] active:scale-[0.98]"
               >
-                View Project
+                <Github size={16} aria-hidden /> View source
               </a>
-
             </div>
+          </div>
+        </article>
 
-          </motion.div>
-
-        </div>
-
+        <a
+          href="https://github.com/itzjunghwun"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 flex sm:hidden items-center justify-center gap-1 text-sm text-[var(--accent-dark)]"
+        >
+          More on GitHub <ArrowUpRight size={14} aria-hidden />
+        </a>
       </motion.section>
-
     </main>
   );
 }

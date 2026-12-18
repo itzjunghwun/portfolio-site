@@ -1,66 +1,97 @@
 "use client";
+
+import Image from "next/image";
 import { motion } from "framer-motion";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+};
 
 export default function About() {
   return (
-    <main className="px-6 md:px-20 py-20 max-w-4xl">
+    <main className="mx-auto max-w-6xl px-5 sm:px-8 pt-[calc(var(--nav-height)+env(safe-area-inset-top)+2.5rem)] md:pt-[calc(var(--nav-height)+5rem)]">
+      <div className="grid gap-10 md:grid-cols-[280px_1fr] md:gap-16">
+        <motion.aside {...fadeUp} transition={{ duration: 0.6 }}>
+          <Image
+            src="/images/profile.jpg"
+            alt="Portrait of Daniel Seog"
+            width={1000}
+            height={1000}
+            sizes="(min-width: 768px) 280px, 128px"
+            className="h-32 w-32 rounded-full object-cover shadow-lg ring-4 ring-white md:sticky md:top-[calc(var(--nav-height)+2rem)] md:h-auto md:w-full md:rounded-3xl md:aspect-[4/5] md:object-[50%_30%]"
+          />
+        </motion.aside>
 
-      {/* TITLE */}
-      <motion.h1
-        className="text-4xl md:text-5xl font-semibold mb-10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        About Me
-      </motion.h1>
+        <div className="max-w-2xl">
+          <motion.h1
+            className="text-4xl md:text-6xl tracking-tight mb-8"
+            {...fadeUp}
+            transition={{ duration: 0.6 }}
+          >
+            About me
+          </motion.h1>
 
-      {/* CONTENT */}
-      <motion.div
-        className="space-y-6 text-[var(--muted)] leading-relaxed text-lg"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <p>
-          I&apos;m a frontend-focused developer passionate about building clean,
-          modern web applications that solve real problems. I enjoy working
-          with technologies like Next.js, TypeScript, and Tailwind to create
-          scalable and user-friendly experiences.
-        </p>
+          <motion.div
+            className="space-y-6 text-base sm:text-lg leading-relaxed text-[var(--muted)]"
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.1 }}
+          >
+            <p>
+              I&apos;m a software developer with a Bachelor of Science in
+              Computer Science from the University of Georgia, passionate about
+              building clean, reliable software that solves real problems. I work across the stack, from polished interfaces
+              to authentication and databases, using tools like Next.js,
+              TypeScript, Tailwind, and Supabase to create scalable,
+              user-friendly experiences.
+            </p>
 
-        <p>
-          Outside of coding, I’m deeply interested in basketball, guitar tone
-          engineering, and technology. I enjoy building PCs, keeping up with
-          the latest tech releases, and helping others find the best solutions—
-          something I actively do through my work at Micro Center.
-        </p>
+            <p>
+              Right now I&apos;m a Retail Associate for Systems &amp; Apple at
+              Micro Center, where I help customers find the right setup for
+              everything from a first home computer to high-end workstations.
+            </p>
 
-        <p>
-          I&apos;m constantly improving my workflow, expanding my skills, and exploring
-          new tools like WordPress to grow as both a developer and problem solver.
-        </p>
-      </motion.div>
+            <p>
+              Away from the screen, I&apos;m a huge NBA fan, and I love getting
+              out on the court to play basketball myself. That&apos;s where my
+              competitive drive comes from, and it pushes me to keep improving
+              at anything I take on.
+            </p>
 
-      {/* DIVIDER */}
-      <div className="my-16 border-t border-[var(--border)]" />
+            <p>
+              I also play acoustic, electric, and bass guitar. I love learning
+              and talking about new gear, building pedalboards, and chasing the
+              perfect tone.
+            </p>
 
-      {/* BIBLE VERSE (FEATURED BLOCK) */}
-      <motion.div
-        className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 mt-6"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        <p className="text-xl italic text-[var(--accent-dark)] mb-4">
-          “So whether you eat or drink or whatever you do, do it all for the glory of God.”
-        </p>
+            <p className="text-[var(--foreground)]">
+              I&apos;m eager for new opportunities and would love to connect.{" "}
+              <a
+                href="#contact"
+                className="font-medium text-[var(--espresso)] underline decoration-[var(--accent)]/50 underline-offset-4 transition hover:decoration-[var(--espresso)]"
+              >
+                Let&apos;s talk
+              </a>
+              .
+            </p>
+          </motion.div>
 
-        <p className="text-sm text-[rgba(102,73,48,0.68)]">
-          1 Corinthians 10:31 (NIV)
-        </p>
-      </motion.div>
-
+          <motion.figure
+            className="mt-12 rounded-2xl glass p-6 sm:p-8"
+            {...fadeUp}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <blockquote className="font-serif text-xl sm:text-2xl leading-snug text-[var(--accent-dark)]">
+              &ldquo;So whether you eat or drink or whatever you do, do it all
+              for the glory of God.&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-[var(--muted)]">
+              1 Corinthians 10:31 (NIV)
+            </figcaption>
+          </motion.figure>
+        </div>
+      </div>
     </main>
   );
 }
