@@ -44,7 +44,53 @@ const ledgerOneSlides = [
   },
 ];
 
-const stack = ["Next.js", "TypeScript", "Tailwind", "Supabase"];
+const specMatchSlides = [
+  {
+    image: "/images/specmatch/find.png",
+    title: "Find by Use and Budget",
+    description:
+      "Every computer is rated for what you need, with filters whose counts always match the results.",
+  },
+  {
+    image: "/images/specmatch/compare.png",
+    title: "Side-by-Side Comparison",
+    description:
+      "Compare up to four computers with a clear recommendation and a cheaper option when one does the same job.",
+  },
+  {
+    image: "/images/specmatch/ai-compare.png",
+    title: "AI Workload Estimates",
+    description:
+      "Checks whether an AI model fits in memory and estimates how fast it runs on each computer.",
+  },
+  {
+    image: "/images/specmatch/gaming.png",
+    title: "Plain-Language Ratings",
+    description:
+      "Gaming, creative, business and school uses, each explained in words anyone can follow.",
+  },
+];
+
+const projects = [
+  {
+    name: "SpecMatch",
+    kind: "Web app",
+    summary:
+      "Helps people choose a computer by what they'll use it for and what they can spend. It rates each computer, explains why in plain words, compares up to four side by side, and estimates how well each one runs AI models.",
+    stack: ["JavaScript", "Node.js", "HTML", "CSS"],
+    slides: specMatchSlides,
+    source: "https://github.com/itzjunghwun/specmatch",
+  },
+  {
+    name: "LedgerOne",
+    kind: "Full-stack SaaS",
+    summary:
+      "A full-stack invoicing platform with secure authentication, per-user data isolation, and a responsive dashboard for managing invoices in real time.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+    slides: ledgerOneSlides,
+    source: "https://github.com/itzjunghwun/ledgerone",
+  },
+];
 
 export default function Home() {
   return (
@@ -148,43 +194,49 @@ export default function Home() {
           </Link>
         </div>
 
-        <article className="grid gap-8 rounded-3xl glass p-4 sm:p-6 md:grid-cols-[1.35fr_1fr] md:gap-10 md:p-8">
-          <ImageCarousel slides={ledgerOneSlides} />
+        <div className="flex flex-col gap-8">
+          {projects.map((project) => (
+            <article
+              key={project.name}
+              className="grid gap-8 rounded-3xl glass p-4 sm:p-6 md:grid-cols-[1.35fr_1fr] md:gap-10 md:p-8"
+            >
+              <ImageCarousel slides={project.slides} />
 
-          <div className="flex flex-col md:py-2">
-            <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
-              Full-stack SaaS
-            </p>
-            <h3 className="mt-2 text-3xl tracking-tight">LedgerOne</h3>
-            <p className="mt-4 leading-relaxed text-[var(--muted)]">
-              A full-stack invoicing platform with secure authentication,
-              per-user data isolation, and a responsive dashboard for managing
-              invoices in real time.
-            </p>
+              <div className="flex flex-col md:py-2">
+                <p className="text-xs font-medium uppercase tracking-widest text-[var(--accent)]">
+                  {project.kind}
+                </p>
+                <h3 className="mt-2 text-3xl tracking-tight">{project.name}</h3>
+                <p className="mt-4 leading-relaxed text-[var(--muted)]">
+                  {project.summary}
+                </p>
 
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-              {stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--accent-dark)]"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+                  {project.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--accent-dark)]"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
 
-            <div className="mt-8 md:mt-auto md:pt-8">
-              <a
-                href="https://github.com/itzjunghwun/ledgerone"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 text-sm font-medium text-white transition hover:bg-[var(--accent-dark)] active:scale-[0.98]"
-              >
-                <Github size={16} aria-hidden /> View source
-              </a>
-            </div>
-          </div>
-        </article>
+                <div className="mt-8 md:mt-auto md:pt-8">
+                  <a
+                    href={project.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View source for ${project.name} on GitHub`}
+                    className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 text-sm font-medium text-white transition hover:bg-[var(--accent-dark)] active:scale-[0.98]"
+                  >
+                    <Github size={16} aria-hidden /> View source
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <a
           href="https://github.com/itzjunghwun"
