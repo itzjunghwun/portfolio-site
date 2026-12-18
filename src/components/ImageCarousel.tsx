@@ -9,6 +9,8 @@ type Slide = {
   image: string;
   title: string;
   description: string;
+  // "contain" shows the whole image, for screenshots wider than the frame
+  fit?: "cover" | "contain";
 };
 
 const SWIPE_THRESHOLD = 50;
@@ -112,7 +114,7 @@ export function ImageCarousel({ slides }: { slides: Slide[] }) {
                 dragElastic={0.2}
                 onDragEnd={onDragEnd}
                 onClick={() => setIsOpen(true)}
-                className="absolute inset-0 h-full w-full cursor-zoom-in select-none object-cover object-top"
+                className={`absolute inset-0 h-full w-full cursor-zoom-in select-none object-top ${slide.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}
               />
             </AnimatePresence>
           </div>

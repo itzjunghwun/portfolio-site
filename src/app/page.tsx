@@ -46,10 +46,11 @@ const ledgerOneSlides = [
 
 const specMatchSlides = [
   {
-    image: "/images/specmatch/find.png",
+    image: "/images/specmatch/find.webp",
+    fit: "contain" as const,
     title: "Find by Use and Budget",
     description:
-      "Every computer is rated for what you need, with filters whose counts always match the results.",
+      "Every computer is rated for what you need. Select up to four to compare them side by side.",
   },
   {
     image: "/images/specmatch/compare.png",
