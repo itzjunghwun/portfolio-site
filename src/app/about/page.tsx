@@ -47,32 +47,15 @@ export default function About() {
             </p>
 
             <p>
-              Right now I&apos;m a Retail Sales Associate for Apple &amp; Systems
-              at Micro Center, after about two and a half years on the
-              operations side as a customer service rep. Most days I&apos;m
-              helping someone figure out which computer actually fits what they
-              do, whether that&apos;s a family picking out their first home PC
-              or a developer working out how much memory they need to run AI
-              models locally. Turns out I&apos;m pretty good at it: I usually
-              bring in $300K&ndash;$400K in Systems sales a month and regularly
-              land in the store&apos;s top three by revenue. I also make sure
-              people leave with the right security software and support plan,
-              and a lot of my business customers come back to me when it&apos;s
-              time to upgrade.
-            </p>
-
-            <p>
-              Those conversations are where{" "}
-              <a
-                href="https://github.com/itzjunghwun/specmatch"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[var(--espresso)] underline decoration-[var(--accent)]/50 underline-offset-4 transition hover:decoration-[var(--espresso)]"
-              >
-                SpecMatch
-              </a>{" "}
-              came from. Customers rarely ask for specs. They ask, &ldquo;Which
-              one is right for me?&rdquo; So I built a tool that answers that.
+              I&apos;m on the Apple &amp; Systems sales team at Micro Center. I
+              started in operations as a customer service rep and moved to the
+              sales floor in May 2026. On a given day I might set up a family
+              with their first desktop, help a small business choose a batch of
+              laptops, and talk a developer through how much memory they need to
+              run AI models locally. I sell $300K&ndash;$400K in Systems a month
+              and I&apos;m usually one of the top three associates in the store.
+              A lot of the business customers I&apos;ve worked with come back to
+              me when it&apos;s time to upgrade.
             </p>
 
             <p>
