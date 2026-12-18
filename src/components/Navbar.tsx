@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  // the name on the left already links home, so hide this on small phones
-  { href: "/", label: "Home", className: "hidden sm:inline-flex" },
-  { href: "/#work", label: "Work", className: "" },
-  { href: "/about", label: "About", className: "" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Navbar() {
@@ -27,14 +25,14 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2 text-sm">
-          {links.map(({ href, label, className }) => {
+          {links.map(({ href, label }) => {
             const active = href === pathname;
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`${className} rounded-full px-3 py-2 transition-colors ${
+                className={`rounded-full px-3 py-2 transition-colors ${
                   active
                     ? "bg-white/70 text-[var(--espresso)] shadow-sm"
                     : "text-[var(--muted)] hover:text-[var(--espresso)] hover:bg-white/50"

@@ -100,14 +100,6 @@ export default function Home() {
         </div>
 
         <div className="text-center md:text-left">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-[var(--muted)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Open to opportunities
-          </p>
-
           <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl md:text-7xl tracking-tight mb-6">
             Daniel Seog.
             <br />
