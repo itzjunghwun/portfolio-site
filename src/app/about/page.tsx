@@ -59,16 +59,29 @@ export default function About() {
             </p>
 
             <p>
-              Away from the screen, I&apos;m a huge NBA fan, and I love getting
-              out on the court to play basketball myself. That&apos;s where my
-              competitive drive comes from, and it pushes me to keep improving
-              at anything I take on.
+              Outside of work, basketball has been a constant. It&apos;s where I
+              learned discipline and diligence: showing up for the same drills
+              day after day, pushing through slumps, and staying determined
+              when progress is slow. That habit of grinding until something
+              clicks carries straight into how I write code. My favorite players
+              are Kobe Bryant and Steph Curry, two completely different styles
+              built on the same relentless work ethic.
             </p>
 
             <p>
-              I also play acoustic, electric, and bass guitar. I love learning
-              and talking about new gear, building pedalboards, and chasing the
-              perfect tone.
+              Music is the other big part of my life. I play acoustic, electric,
+              and bass guitar, and I lead praise teams at churches. I also help
+              train younger students on their instruments and gear, from
+              building a pedalboard to dialing in the right tone. Leading a band
+              and teaching students is where a lot of my leadership comes from:
+              keeping a group together, explaining things simply, and helping
+              people get better.
+            </p>
+
+            <p>
+              When I&apos;m not on the court or playing, I&apos;m usually working
+              out or keeping up with fashion and sneaker culture, whether
+              that&apos;s tracking new releases or putting together a fit.
             </p>
 
             <p className="text-[var(--foreground)]">
